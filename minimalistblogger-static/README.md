@@ -38,6 +38,19 @@ Nội dung bài viết, tên blog "The Mochi Lover", ngày đăng và tác giả
 
 Font chữ tải từ Google Fonts: **Be Vietnam Pro** cho chữ thường và **Merriweather** cho tiêu đề, cả hai đều có đủ dấu tiếng Việt. Font Lato gốc của theme không có bộ chữ tiếng Việt nên chữ có dấu bị lệch cỡ, vì vậy đã được thay. Khi không có mạng, trình duyệt sẽ dùng font dự phòng.
 
+## Tạo lại trang bằng script
+
+Nội dung các trang (tên blog, khẩu hiệu, 3 bài viết, trang Giới thiệu) nằm trong `tools/build_static.py` ở thư mục gốc repo.
+Sửa nội dung trong file đó rồi chạy:
+
+```
+python3 tools/build_static.py
+```
+
+Script tạo lại `index.html`, `post-*.html`, `about.html`, `404.html` và `css/static.css`, không đụng tới README hay ảnh.
+Muốn thay ảnh banner: thêm `--banner duong-dan/anh.jpg`. Muốn lấy lại CSS/JS từ theme gốc: giải nén file zip theme rồi thêm `--theme duong-dan/minimalistblogger`.
+Lưu ý: nếu bạn đã sửa trực tiếp các file `.html`, chạy script sẽ ghi đè những thay đổi đó.
+
 ## Bản quyền
 
 Theme phát hành theo giấy phép GPL (xem `LICENSE`). jQuery theo giấy phép MIT, Font Awesome 4 theo SIL OFL / MIT.
