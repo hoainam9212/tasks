@@ -22,8 +22,7 @@ css/font-awesome.min.css, fonts/   Icon Font Awesome 4
 js/jquery.min.js       jQuery 3.7.1 (để sẵn, chạy được khi không có mạng)
 js/script.js           JS gốc của theme: menu trên điện thoại
 js/skip-link-focus-fix.js
-img/header-image.jpg   Ảnh banner (tĩnh vật daifuku, matcha, ấm trà)
-img/header-image.svg   File gốc dạng vector của ảnh banner, sửa được bằng Figma/Illustrator/Inkscape
+img/header-image.jpg   Ảnh banner (2000×621)
 ```
 
 Nội dung bài viết, tên blog "The Mochi Lover", ngày đăng và tác giả "Admin" là nội dung mẫu để xem thử giao diện.
@@ -34,7 +33,7 @@ Nội dung bài viết, tên blog "The Mochi Lover", ngày đăng và tác giả
 - **Menu**: sửa các thẻ `<li class="menu-item">` trong `<ul id="primary-menu">`.
 - **Thêm bài viết mới**: copy một file `post-*.html` thành file mới (ví dụ `post-4.html`), sửa tiêu đề và nội dung,
   rồi thêm một khối `<article>` trỏ tới file đó trong `index.html`.
-- **Ảnh banner**: thay `img/header-image.jpg` (khuyên dùng ảnh 1400×436 hoặc 2800×872).
+- **Ảnh banner**: thay `img/header-image.jpg` (tỉ lệ khoảng 3,2 : 1, ví dụ 2000×621). Lớp phủ tối nhẹ giúp chữ trắng dễ đọc nằm trong `css/static.css`.
 - **Màu sắc**: thêm CSS vào `css/static.css` (đừng sửa `style.css` để dễ cập nhật theme sau này).
 
 Font chữ tải từ Google Fonts: **Be Vietnam Pro** cho chữ thường và **Merriweather** cho tiêu đề, cả hai đều có đủ dấu tiếng Việt. Font Lato gốc của theme không có bộ chữ tiếng Việt nên chữ có dấu bị lệch cỡ, vì vậy đã được thay. Khi không có mạng, trình duyệt sẽ dùng font dự phòng.
