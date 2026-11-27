@@ -1,0 +1,41 @@
+# MinimalistBlogger – bản HTML tĩnh
+
+Bản chuyển đổi theme WordPress **MinimalistBlogger** (SuperbThemes, v123.3) sang HTML/CSS tĩnh.
+Không cần WordPress, PHP hay database. Mở file `.html` bằng trình duyệt là chạy, hoặc upload lên
+bất kỳ hosting tĩnh nào (GitHub Pages, Netlify, Cloudflare Pages…).
+
+## Các trang
+
+| File | Nội dung |
+|---|---|
+| `index.html` | Trang chủ: banner, danh sách bài viết, phân trang, sidebar |
+| `post.html` | Mẫu trang bài viết |
+| `about.html` | Mẫu trang tĩnh (Giới thiệu) |
+| `404.html` | Trang không tìm thấy |
+
+## Thư mục
+
+```
+style.css              CSS gốc của theme (không sửa)
+css/static.css         Vài dòng CSS bổ sung cho bản tĩnh
+css/font-awesome.min.css, fonts/   Icon Font Awesome 4
+js/jquery.min.js       jQuery 3.7.1 (để sẵn, chạy được khi không có mạng)
+js/script.js           JS gốc của theme: menu trên điện thoại
+js/skip-link-focus-fix.js
+img/header-image.png   Ảnh banner gốc của theme
+```
+
+## Cách sửa
+
+- **Tên blog / khẩu hiệu**: sửa `The Mochi Lover` và dòng `site-description` ở đầu mỗi file `.html`.
+- **Menu**: sửa các thẻ `<li class="menu-item">` trong `<ul id="primary-menu">`.
+- **Thêm bài viết mới**: copy `post.html` thành file mới (ví dụ `mochi-dau-do.html`), sửa tiêu đề và nội dung,
+  rồi thêm một khối `<article>` trỏ tới file đó trong `index.html`.
+- **Ảnh banner**: thay `img/header-image.png` (khuyên dùng ảnh 1400×436).
+- **Màu sắc**: thêm CSS vào `css/static.css` (đừng sửa `style.css` để dễ cập nhật theme sau này).
+
+Font chữ (Lato, Merriweather) tải từ Google Fonts. Khi không có mạng, trình duyệt sẽ dùng font dự phòng.
+
+## Bản quyền
+
+Theme phát hành theo giấy phép GPL (xem `LICENSE`). jQuery theo giấy phép MIT, Font Awesome 4 theo SIL OFL / MIT.

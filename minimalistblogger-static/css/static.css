@@ -1,0 +1,7 @@
+/* Small additions for the static version (not part of the original theme). */
+.skip-link.screen-reader-text:focus {
+	clip: auto; height: auto; width: auto; position: absolute; left: 6px; top: 7px;
+	z-index: 100000; background: #fff; padding: 12px 20px; display: block;
+}
+.page-numbers { list-style: none; margin: 0 0 30px; padding: 0; }
+.page-numbers li { display: inline-block; }
