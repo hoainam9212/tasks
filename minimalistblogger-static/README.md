@@ -33,7 +33,7 @@ Nội dung bài viết, tên blog "The Mochi Lover", ngày đăng và tác giả
 - **Menu**: sửa các thẻ `<li class="menu-item">` trong `<ul id="primary-menu">`.
 - **Thêm bài viết mới**: copy một file `post-*.html` thành file mới (ví dụ `post-4.html`), sửa tiêu đề và nội dung,
   rồi thêm một khối `<article>` trỏ tới file đó trong `index.html`.
-- **Ảnh banner**: thay `img/header-image.jpg` (tỉ lệ khoảng 3,2 : 1, ví dụ 2000×621). Lớp phủ tối nhẹ giúp chữ trắng dễ đọc nằm trong `css/static.css`.
+- **Ảnh banner**: thay `img/header-image.jpg` (tỉ lệ khoảng 3,2 : 1, ví dụ 2000×621).
 - **Màu sắc**: thêm CSS vào `css/static.css` (đừng sửa `style.css` để dễ cập nhật theme sau này).
 
 Font chữ tải từ Google Fonts: **Be Vietnam Pro** cho chữ thường và **Merriweather** cho tiêu đề, cả hai đều có đủ dấu tiếng Việt. Font Lato gốc của theme không có bộ chữ tiếng Việt nên chữ có dấu bị lệch cỡ, vì vậy đã được thay. Khi không có mạng, trình duyệt sẽ dùng font dự phòng.
