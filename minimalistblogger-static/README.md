@@ -9,7 +9,7 @@ bất kỳ hosting tĩnh nào (GitHub Pages, Netlify, Cloudflare Pages…).
 | File | Nội dung |
 |---|---|
 | `index.html` | Trang chủ: banner, danh sách bài viết, phân trang, sidebar |
-| `post.html` | Mẫu trang bài viết |
+| `post-1.html` … `post-3.html` | 3 bài viết mẫu (công thức daifuku, các loại daifuku, cách bảo quản) |
 | `about.html` | Mẫu trang tĩnh (Giới thiệu) |
 | `404.html` | Trang không tìm thấy |
 
@@ -25,11 +25,13 @@ js/skip-link-focus-fix.js
 img/header-image.png   Ảnh banner gốc của theme
 ```
 
+Nội dung bài viết, tên blog "The Mochi Lover", ngày đăng và tác giả "Admin" là nội dung mẫu để xem thử giao diện.
+
 ## Cách sửa
 
 - **Tên blog / khẩu hiệu**: sửa `The Mochi Lover` và dòng `site-description` ở đầu mỗi file `.html`.
 - **Menu**: sửa các thẻ `<li class="menu-item">` trong `<ul id="primary-menu">`.
-- **Thêm bài viết mới**: copy `post.html` thành file mới (ví dụ `mochi-dau-do.html`), sửa tiêu đề và nội dung,
+- **Thêm bài viết mới**: copy một file `post-*.html` thành file mới (ví dụ `post-4.html`), sửa tiêu đề và nội dung,
   rồi thêm một khối `<article>` trỏ tới file đó trong `index.html`.
 - **Ảnh banner**: thay `img/header-image.png` (khuyên dùng ảnh 1400×436).
 - **Màu sắc**: thêm CSS vào `css/static.css` (đừng sửa `style.css` để dễ cập nhật theme sau này).
