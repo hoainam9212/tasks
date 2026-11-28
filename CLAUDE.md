@@ -81,3 +81,12 @@ Sender notes: `info@kurashi.tepco.co.jp` = bills (keep); `mail@kurashi3.tepco.co
   only works for 3 months after applying (expired ~2026-11-24); use マイページ / 共済加入証書 instead.
   In the coop's records the user's kana name appears as full-width romaji (ＬＥ / ＨＯＡＩ　ＮＡＭ).
 - Drafted a Japanese inquiry for a store app's マイル showing 68 in the app but 0 on the website.
+
+## Mochi Apps (app download page, added 2026-11-28)
+- `mochi-apps/` built by `tools/build_mochi_apps.py` (data in `APPS`): Nihongo Sensei (v1.6.9, minSdk 22),
+  Tin Học Cùng Mochi (web PWA https://mochi-office.pages.dev, no APK), Vào Hang (repo mu-agent, v0.1.0, minSdk 26, pilot),
+  Đi Chợ Chung (design only, 0/13 tasks). No APK is published yet, so download buttons are disabled ("Chưa có file APK").
+  Plan: APKs go to GitHub Releases; add a line to `releases` and rebuild.
+- The user's projects live in repo `hoainam9212/dev` (branches `nihongo-sensei/*`, `office-neko/*` = Tin Học Cùng Mochi,
+  `di-cho-gia-dinh/*`) and repo `hoainam9212/mu-agent` (Vào Hang).
+- Live preview (private Artifact): https://claude.ai/artifact/9km7A46ro2YwrgRM19vLaN
