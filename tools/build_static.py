@@ -23,7 +23,7 @@ ap.add_argument("--theme", type=Path, help="unzipped original theme folder (mini
 ap.add_argument("--jquery", type=Path, help="jquery.min.js to bundle")
 ap.add_argument("--banner", type=Path, help="banner image (jpg), about 3.2:1")
 ap.add_argument("--apps-url", default="../mochi-apps/index.html",
-                help="link for the small Mochi Apps icon in the header (default: sibling folder in this repo)")
+                help="link for the Mochi Apps icon in the footer (default: sibling folder in this repo)")
 args = ap.parse_args()
 out = args.out
 
@@ -117,6 +117,25 @@ POSTS = [
     },
 ]
 
+# Icons in the footer row. Add the real Facebook / Instagram links when you have them;
+# an entry whose url is None is not shown.
+SOCIAL = [
+    ("Facebook", "fa-facebook", None),
+    ("Instagram", "fa-instagram", None),
+    ("Mochi Apps – ứng dụng nhà Mochi", "fa-th-large", args.apps_url),
+]
+
+
+def social_row():
+    links = []
+    for label, icon, url in SOCIAL:
+        if url:
+            links.append(f'<a href="{url}" title="{label}" aria-label="{label}"><i class="fa {icon}" aria-hidden="true"></i></a>')
+    if not links:
+        return ""
+    return '<div class="footer-social">\n\t\t\t\t\t' + "\n\t\t\t\t\t".join(links) + '\n\t\t\t\t</div>\n\n\t\t\t\t'
+
+
 MENU = [
     ("Trang chủ", "index.html", "home"),
     ("Công thức", "post-1.html", "post-1.html"),
@@ -171,7 +190,6 @@ def header(title, body_class, active, banner=False, front=False):
 					<{site_title_tag} class="site-title"><a href="index.html" rel="home">{SITE_NAME}</a></{site_title_tag}>
 					<p class="site-description">{TAGLINE}</p>
 				</div><!-- .site-branding -->
-				<a class="apps-link" href="{args.apps_url}" title="Mochi Apps – ứng dụng nhà Mochi" aria-label="Mochi Apps"><i class="fa fa-th-large" aria-hidden="true"></i></a>
 			</div>
 			<nav id="primary-site-navigation" class="primary-menu main-navigation clearfix">
 				<a href="#" id="pull" class="smenu-hide toggle-mobile-menu menu-toggle" aria-controls="secondary-menu" aria-expanded="false">Menu</a>
@@ -249,6 +267,7 @@ def footer():
 							<ul>
 								<li><a href="index.html">Trang chủ</a></li>
 								<li><a href="about.html">Giới thiệu</a></li>
+								<li><a href="{args.apps_url}">Mochi Apps</a></li>
 							</ul>
 						</section>
 					</div>
@@ -262,7 +281,7 @@ def footer():
 					</div>
 				</div>
 
-				<div class="site-info">
+				{social_row()}<div class="site-info">
 					&copy;{YEAR} {SITE_NAME}
 				</div><!-- .site-info -->
 			</div>
@@ -407,16 +426,14 @@ STATIC_CSS = """/* Small additions for the static version (not part of the origi
 	background: linear-gradient(90deg, rgba(48, 38, 30, 0), rgba(48, 38, 30, .28) 50%, rgba(48, 38, 30, 0));
 }
 .header-txt-wrap { z-index: 1; text-shadow: 0 1px 12px rgba(0, 0, 0, .3); }
-/* Small icon in the header that links to Mochi Apps. */
-.site-header > .content-wrap { position: relative; }
-.apps-link {
-	position: absolute; right: 0; top: 50%; transform: translateY(-50%);
-	width: 40px; height: 40px; border: 1px solid #ddd; border-radius: 50%;
+/* Icon row in the footer (social links + Mochi Apps). */
+.site-footer .footer-social { clear: both; float: none; width: 100%; display: flex; justify-content: center; gap: 12px; padding: 28px 0 4px; }
+.footer-social a {
+	flex: 0 0 38px; box-sizing: border-box; padding: 0; width: 38px; height: 38px; border: 1px solid rgba(255, 255, 255, .45); border-radius: 50%;
 	display: flex; align-items: center; justify-content: center;
-	color: #555; font-size: 17px; text-decoration: none; transition: color .2s, border-color .2s;
+	color: #fff; font-size: 16px; text-decoration: none; transition: background .2s, color .2s;
 }
-.apps-link:hover, .apps-link:focus { color: #000; border-color: #000; }
-@media (max-width: 600px) { .apps-link { top: 8px; right: 8px; transform: none; width: 32px; height: 32px; font-size: 14px; } }
+.footer-social a:hover, .footer-social a:focus { background: #fff; color: #000; }
 .skip-link.screen-reader-text:focus {
 	clip: auto; height: auto; width: auto; position: absolute; left: 6px; top: 7px;
 	z-index: 100000; background: #fff; padding: 12px 20px; display: block;
