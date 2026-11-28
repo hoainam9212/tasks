@@ -89,6 +89,7 @@ Sender notes: `info@kurashi.tepco.co.jp` = bills (keep); `mail@kurashi3.tepco.co
   Plan: APKs go to GitHub Releases; add a line to `releases` and rebuild.
 - The user's projects live in repo `hoainam9212/dev` (branches `nihongo-sensei/*`, `office-neko/*` = Tin Học Cùng Mochi,
   `di-cho-gia-dinh/*`) and repo `hoainam9212/mu-agent` (Vào Hang).
+- Mochi Apps footer links back to the blog ("The Mochi Lover" in Liên kết + home icon), `--blog-url`.
 - 2026-11-28: user asked to REMOVE Vào Hang from Mochi Apps; don't add it back.
 - Live preview (private Artifact): https://claude.ai/artifact/9km7A46ro2YwrgRM19vLaN
 - The Mochi Lover footer links to Mochi Apps (user chose bottom, not header): text link in "Liên kết" + icon row

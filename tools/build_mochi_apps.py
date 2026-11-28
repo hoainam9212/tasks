@@ -26,6 +26,8 @@ ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDe
 ap.add_argument("--out", type=Path, default=ROOT / "mochi-apps", help="output folder")
 ap.add_argument("--theme-site", type=Path, default=ROOT / "minimalistblogger-static",
                 help="static theme folder to copy style.css / fonts / js from")
+ap.add_argument("--blog-url", default="../minimalistblogger-static/index.html",
+                help="link back to The Mochi Lover blog (default: sibling folder in this repo)")
 args = ap.parse_args()
 out = args.out
 
@@ -260,6 +262,7 @@ def footer():
 								<li><a href="index.html">Tất cả app</a></li>
 								<li><a href="cai-apk.html">Cách cài APK</a></li>
 								<li><a href="about.html">Giới thiệu</a></li>
+								<li><a href="{args.blog_url}">The Mochi Lover</a></li>
 							</ul>
 						</section>
 					</div>
@@ -271,6 +274,10 @@ def footer():
 							</ul>
 						</section>
 					</div>
+				</div>
+
+				<div class="footer-social">
+					<a href="{args.blog_url}" title="The Mochi Lover – blog" aria-label="The Mochi Lover – blog"><i class="fa fa-home" aria-hidden="true"></i></a>
 				</div>
 
 				<div class="site-info">
@@ -470,6 +477,16 @@ CSS = """/* Mochi Apps additions on top of the MinimalistBlogger theme. */
 	clip: auto; height: auto; width: auto; position: absolute; left: 6px; top: 7px;
 	z-index: 100000; background: #fff; padding: 12px 20px; display: block;
 }
+
+/* Icon row in the footer (same as The Mochi Lover). */
+.site-footer .footer-social { clear: both; float: none; width: 100%; display: flex; justify-content: center; gap: 12px; padding: 28px 0 4px; }
+.footer-social a {
+	flex: 0 0 38px; box-sizing: border-box; padding: 0; width: 38px; height: 38px;
+	border: 1px solid rgba(255, 255, 255, .45); border-radius: 50%;
+	display: flex; align-items: center; justify-content: center;
+	color: #fff; font-size: 16px; text-decoration: none; transition: background .2s, color .2s;
+}
+.footer-social a:hover, .footer-social a:focus { background: #fff; color: #000; }
 
 .app-card-head { display: flex; align-items: center; gap: 18px; margin-bottom: 14px; }
 .app-card-head .entry-header { margin: 0; text-align: left; }
