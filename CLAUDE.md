@@ -92,6 +92,6 @@ Sender notes: `info@kurashi.tepco.co.jp` = bills (keep); `mail@kurashi3.tepco.co
 - Mochi Apps footer links back to the blog ("The Mochi Lover" in Liên kết + home icon), `--blog-url`.
 - 2026-11-28: user asked to REMOVE Vào Hang from Mochi Apps; don't add it back.
 - Live preview (private Artifact): https://claude.ai/artifact/9km7A46ro2YwrgRM19vLaN
-- The Mochi Lover footer links to Mochi Apps (user chose bottom, not header): text link in "Liên kết" + icon row
-  (`SOCIAL` list in the script; Facebook/Instagram entries are None until the user gives real links). Link via `--apps-url` in
+- The Mochi Lover footer links to Mochi Apps (user chose bottom, not header): text link in "Liên kết" only (user removed the
+  grid icon). Icon row = `SOCIAL` list, hidden while Facebook/Instagram are None (no real links yet). Link via `--apps-url` in
   `tools/build_static.py` (default `../mochi-apps/index.html`; the blog Artifact preview links to the Mochi Apps Artifact).

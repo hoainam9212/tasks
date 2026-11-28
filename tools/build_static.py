@@ -23,7 +23,7 @@ ap.add_argument("--theme", type=Path, help="unzipped original theme folder (mini
 ap.add_argument("--jquery", type=Path, help="jquery.min.js to bundle")
 ap.add_argument("--banner", type=Path, help="banner image (jpg), about 3.2:1")
 ap.add_argument("--apps-url", default="../mochi-apps/index.html",
-                help="link for the Mochi Apps icon in the footer (default: sibling folder in this repo)")
+                help="link for \"Mochi Apps\" in the footer Liên kết list (default: sibling folder in this repo)")
 args = ap.parse_args()
 out = args.out
 
@@ -122,7 +122,6 @@ POSTS = [
 SOCIAL = [
     ("Facebook", "fa-facebook", None),
     ("Instagram", "fa-instagram", None),
-    ("Mochi Apps – ứng dụng nhà Mochi", "fa-th-large", args.apps_url),
 ]
 
 
