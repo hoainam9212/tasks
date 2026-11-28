@@ -84,9 +84,10 @@ Sender notes: `info@kurashi.tepco.co.jp` = bills (keep); `mail@kurashi3.tepco.co
 
 ## Mochi Apps (app download page, added 2026-11-28)
 - `mochi-apps/` built by `tools/build_mochi_apps.py` (data in `APPS`): Nihongo Sensei (v1.6.9, minSdk 22),
-  Tin Học Cùng Mochi (web PWA https://mochi-office.pages.dev, no APK), Vào Hang (repo mu-agent, v0.1.0, minSdk 26, pilot),
+  Tin Học Cùng Mochi (web PWA https://mochi-office.pages.dev, no APK),
   Đi Chợ Chung (design only, 0/13 tasks). No APK is published yet, so download buttons are disabled ("Chưa có file APK").
   Plan: APKs go to GitHub Releases; add a line to `releases` and rebuild.
 - The user's projects live in repo `hoainam9212/dev` (branches `nihongo-sensei/*`, `office-neko/*` = Tin Học Cùng Mochi,
   `di-cho-gia-dinh/*`) and repo `hoainam9212/mu-agent` (Vào Hang).
+- 2026-11-28: user asked to REMOVE Vào Hang from Mochi Apps; don't add it back.
 - Live preview (private Artifact): https://claude.ai/artifact/9km7A46ro2YwrgRM19vLaN

@@ -93,31 +93,6 @@ APPS = [
         "releases": [],
     },
     {
-        "slug": "vao-hang",
-        "name": "Vào Hang",
-        "icon": "img/icons/vao-hang.png",
-        "short": "App cho hội fan Manchester United: MU thua thì cả hội vào hang vỗ vai nhau, MU thắng thì cùng ra khỏi hang.",
-        "status": ["apk", "pilot"],
-        "facts": [
-            ("Phiên bản trong code", "0.1.0 (versionCode 1)"),
-            ("Android tối thiểu", "8.0 (API 26)"),
-            ("Mã gói", "com.vnext.muagent"),
-            ("Mạng", "Cần mạng (máy chủ và thông báo đẩy)"),
-            ("Mã nguồn", "repo <code>mu-agent</code>"),
-        ],
-        "features": [
-            "Hang tự mở sau trận MU không thắng, chỉ đóng khi MU thắng",
-            "Hội anh em bằng mã mời, vỗ vai nhau bằng một chạm",
-            "Lửa trại 30 phút sau trận rồi tự tắt để cả hội đi ngủ",
-            "Nhắc trận đêm và báo nhẹ buổi sáng",
-        ],
-        "web": None,
-        "releases": [
-            {"version": "0.1.0", "date": None, "url": None, "size": None,
-             "notes": ["Bản thử 2 tuần cho nhóm nhỏ. GitHub Actions đã build APK debug ở mỗi lần push (mục Artifacts)."]},
-        ],
-    },
-    {
         "slug": "di-cho-chung",
         "name": "Đi Chợ Chung",
         "icon": None,
