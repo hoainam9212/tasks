@@ -97,3 +97,13 @@ Sender notes: `info@kurashi.tepco.co.jp` = bills (keep); `mail@kurashi3.tepco.co
 - The Mochi Lover footer links to Mochi Apps (user chose bottom, not header): text link in "Liên kết" only (user removed the
   grid icon). Icon row = `SOCIAL` list, hidden while Facebook/Instagram are None (no real links yet). Link via `--apps-url` in
   `tools/build_static.py` (default `../mochi-apps/index.html`; the blog Artifact preview links to the Mochi Apps Artifact).
+
+## User preferences (learned 2026-11-27/28)
+- Reply in Vietnamese. Give links/text the user will copy inside their own code block (plain links were not copyable).
+- Never leave placeholders or fake links; disable/hide things until real data exists (e.g. APK buttons, Facebook/Instagram icons).
+- Keep the two sites in sync: whatever is added/removed on one (footer links, icons, back link) is mirrored on the other.
+- Preview links: The Mochi Lover https://claude.ai/artifact/PsJeB3EUEQWzNhsJsgQNYp ,
+  Mochi Apps https://claude.ai/artifact/9km7A46ro2YwrgRM19vLaN . To refresh them: build each site with
+  `--out <scratch copy>` and `--apps-url`/`--blog-url` set to the other Artifact URL, add target="_blank" to those links,
+  make preview.html from index.html (head without meta + script setting body class + body), publish with the other pages in `files`.
+- Run Playwright screenshot scripts from the scratchpad, not the repo root (stray `ma/` folders appeared twice).
