@@ -437,7 +437,21 @@ STATIC_CSS = """/* Small additions for the static version (not part of the origi
 	clip: auto; height: auto; width: auto; position: absolute; left: 6px; top: 7px;
 	z-index: 100000; background: #fff; padding: 12px 20px; display: block;
 }
+.back-link { margin: 0 0 18px; font-size: 15px; }
+.back-link a { text-decoration: none; color: #555; }
+.back-link a:hover, .back-link a:focus { color: #000; text-decoration: underline; }
 """
+
+
+# "← Quay lại" link on inner pages: goes back in history when the visitor came from this site,
+# otherwise to the home page.
+BACK = ('<p class="back-link"><a href="index.html" onclick="try{{if(document.referrer&amp;&amp;'
+        'document.referrer.indexOf(location.origin+\'/\')===0&amp;&amp;history.length>1)'
+        '{{history.back();return false;}}}}catch(e){{}}">← Quay lại</a></p>')
+
+
+def add_back(page_html):
+    return re.sub(r'(<main id="main" class="[^"]*">)', lambda m: m.group(1) + "\n\t\t\t\t\t\t" + BACK.format(), page_html, count=1)
 
 
 def main():
@@ -472,6 +486,8 @@ def main():
     for i, p in enumerate(POSTS):
         pages[p["file"]] = post_page(i)
     for name, html in pages.items():
+        if name != "index.html":
+            html = add_back(html)
         (out / name).write_text(html, encoding="utf-8")
     print(f"Built {len(pages)} pages in {out}")
 

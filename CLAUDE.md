@@ -90,6 +90,8 @@ Sender notes: `info@kurashi.tepco.co.jp` = bills (keep); `mail@kurashi3.tepco.co
 - The user's projects live in repo `hoainam9212/dev` (branches `nihongo-sensei/*`, `office-neko/*` = Tin Học Cùng Mochi,
   `di-cho-gia-dinh/*`) and repo `hoainam9212/mu-agent` (Vào Hang).
 - Mochi Apps footer links back to the blog ("The Mochi Lover" in Liên kết only; no icon, same as the blog), `--blog-url`.
+- Both sites: inner pages have a "← Quay lại" link (history.back() when the referrer is the same site, else index.html).
+  Don't use `new URL()` in inline onclick: inside handlers `URL` resolves to `document.URL`.
 - 2026-11-28: user asked to REMOVE Vào Hang from Mochi Apps; don't add it back.
 - Live preview (private Artifact): https://claude.ai/artifact/9km7A46ro2YwrgRM19vLaN
 - The Mochi Lover footer links to Mochi Apps (user chose bottom, not header): text link in "Liên kết" only (user removed the

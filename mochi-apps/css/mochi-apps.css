@@ -54,3 +54,6 @@
 	.app-icon-lg { width: 64px; height: 64px; }
 	.app-facts th { width: 42%; }
 }
+.back-link { margin: 0 0 18px; font-size: 15px; }
+.back-link a { text-decoration: none; color: #555; }
+.back-link a:hover, .back-link a:focus { color: #000; text-decoration: underline; }

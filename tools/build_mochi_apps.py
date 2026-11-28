@@ -17,6 +17,7 @@ Pages and css/mochi-apps.css are always regenerated. Theme files (style.css, Fon
 banner) are copied from minimalistblogger-static/ only when missing. Nothing else is touched.
 """
 import argparse
+import re
 import html
 import shutil
 from pathlib import Path
@@ -518,10 +519,24 @@ CSS = """/* Mochi Apps additions on top of the MinimalistBlogger theme. */
 	.app-icon-lg { width: 64px; height: 64px; }
 	.app-facts th { width: 42%; }
 }
+.back-link { margin: 0 0 18px; font-size: 15px; }
+.back-link a { text-decoration: none; color: #555; }
+.back-link a:hover, .back-link a:focus { color: #000; text-decoration: underline; }
 """
 
 THEME_FILES = ["style.css", "LICENSE", "css/font-awesome.min.css", "js/jquery.min.js", "js/script.js",
                "js/skip-link-focus-fix.js", "img/header-image.jpg"]
+
+
+# "← Quay lại" link on inner pages: goes back in history when the visitor came from this site,
+# otherwise to the home page.
+BACK = ('<p class="back-link"><a href="index.html" onclick="try{{if(document.referrer&amp;&amp;'
+        'document.referrer.indexOf(location.origin+\'/\')===0&amp;&amp;history.length>1)'
+        '{{history.back();return false;}}}}catch(e){{}}">← Quay lại</a></p>')
+
+
+def add_back(page_html):
+    return re.sub(r'(<main id="main" class="[^"]*">)', lambda m: m.group(1) + "\n\t\t\t\t\t\t" + BACK.format(), page_html, count=1)
 
 
 def main():
@@ -541,6 +556,8 @@ def main():
     for i, a in enumerate(APPS):
         pages[f"{a['slug']}.html"] = app_page(i)
     for name, text in pages.items():
+        if name != "index.html":
+            text = add_back(text)
         (out / name).write_text(text, encoding="utf-8")
     print(f"Built {len(pages)} pages in {out}")
 
