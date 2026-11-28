@@ -22,6 +22,8 @@ ap.add_argument("--out", type=Path, default=ROOT / "minimalistblogger-static", h
 ap.add_argument("--theme", type=Path, help="unzipped original theme folder (minimalistblogger/)")
 ap.add_argument("--jquery", type=Path, help="jquery.min.js to bundle")
 ap.add_argument("--banner", type=Path, help="banner image (jpg), about 3.2:1")
+ap.add_argument("--apps-url", default="../mochi-apps/index.html",
+                help="link for the small Mochi Apps icon in the header (default: sibling folder in this repo)")
 args = ap.parse_args()
 out = args.out
 
@@ -169,6 +171,7 @@ def header(title, body_class, active, banner=False, front=False):
 					<{site_title_tag} class="site-title"><a href="index.html" rel="home">{SITE_NAME}</a></{site_title_tag}>
 					<p class="site-description">{TAGLINE}</p>
 				</div><!-- .site-branding -->
+				<a class="apps-link" href="{args.apps_url}" title="Mochi Apps – ứng dụng nhà Mochi" aria-label="Mochi Apps"><i class="fa fa-th-large" aria-hidden="true"></i></a>
 			</div>
 			<nav id="primary-site-navigation" class="primary-menu main-navigation clearfix">
 				<a href="#" id="pull" class="smenu-hide toggle-mobile-menu menu-toggle" aria-controls="secondary-menu" aria-expanded="false">Menu</a>
@@ -404,6 +407,16 @@ STATIC_CSS = """/* Small additions for the static version (not part of the origi
 	background: linear-gradient(90deg, rgba(48, 38, 30, 0), rgba(48, 38, 30, .28) 50%, rgba(48, 38, 30, 0));
 }
 .header-txt-wrap { z-index: 1; text-shadow: 0 1px 12px rgba(0, 0, 0, .3); }
+/* Small icon in the header that links to Mochi Apps. */
+.site-header > .content-wrap { position: relative; }
+.apps-link {
+	position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+	width: 40px; height: 40px; border: 1px solid #ddd; border-radius: 50%;
+	display: flex; align-items: center; justify-content: center;
+	color: #555; font-size: 17px; text-decoration: none; transition: color .2s, border-color .2s;
+}
+.apps-link:hover, .apps-link:focus { color: #000; border-color: #000; }
+@media (max-width: 600px) { .apps-link { top: 8px; right: 8px; transform: none; width: 32px; height: 32px; font-size: 14px; } }
 .skip-link.screen-reader-text:focus {
 	clip: auto; height: auto; width: auto; position: absolute; left: 6px; top: 7px;
 	z-index: 100000; background: #fff; padding: 12px 20px; display: block;

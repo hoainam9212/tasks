@@ -91,3 +91,5 @@ Sender notes: `info@kurashi.tepco.co.jp` = bills (keep); `mail@kurashi3.tepco.co
   `di-cho-gia-dinh/*`) and repo `hoainam9212/mu-agent` (Vào Hang).
 - 2026-11-28: user asked to REMOVE Vào Hang from Mochi Apps; don't add it back.
 - Live preview (private Artifact): https://claude.ai/artifact/9km7A46ro2YwrgRM19vLaN
+- The Mochi Lover header has a small round grid icon (top right) linking to Mochi Apps: `--apps-url` in
+  `tools/build_static.py` (default `../mochi-apps/index.html`; the blog Artifact preview links to the Mochi Apps Artifact).

@@ -48,7 +48,7 @@ python3 tools/build_static.py
 ```
 
 Script tạo lại `index.html`, `post-*.html`, `about.html`, `404.html` và `css/static.css`, không đụng tới README hay ảnh.
-Muốn thay ảnh banner: thêm `--banner duong-dan/anh.jpg`. Muốn lấy lại CSS/JS từ theme gốc: giải nén file zip theme rồi thêm `--theme duong-dan/minimalistblogger`.
+Muốn thay ảnh banner: thêm `--banner duong-dan/anh.jpg`. Icon nhỏ góc phải đầu trang trỏ sang Mochi Apps (mặc định `../mochi-apps/index.html`); đổi link bằng `--apps-url https://...`. Muốn lấy lại CSS/JS từ theme gốc: giải nén file zip theme rồi thêm `--theme duong-dan/minimalistblogger`.
 Lưu ý: nếu bạn đã sửa trực tiếp các file `.html`, chạy script sẽ ghi đè những thay đổi đó.
 
 ## Bản quyền
