@@ -75,6 +75,19 @@ Sender notes: `info@kurashi.tepco.co.jp` = bills (keep); `mail@kurashi3.tepco.co
 - Recommended free hosting: **GitHub Pages** (account `hoainam9212`). Other accounts seen in mail:
   Vercel, Cloudflare (Pages), AwardSpace (not recommended); InfinityFree account was deleted.
 - Next step offered: enable GitHub Pages and point the domain to it once bought.
+- Domain/hosting Q&A on 2026-11-29 (answers already given, don't redo the research):
+  - `.tokyo`: open to anyone (GMO Registry), fits the theme, but readers type `.com`; renewal price not confirmed
+    (check 更新料金). Advice: `.com` as main, `.tokyo` optional redirect. `.tokyo.jp` is different (~3,124円/yr renewal).
+  - Cheapest `.com`: buy the 790円 first year at a JP registrar, transfer to Cloudflare Registrar after the 60-day lock,
+    then renew at cost (~$10.4/yr, same every year). Namecheap ~$6 then ~$14. Avoid 1円 new TLDs (.xyz/.site/.online).
+  - Free hosting ranking: **Cloudflare Pages** (`themochilover.pages.dev`, free, no expiry; user already uses
+    `mochi-office.pages.dev`) > GitHub Pages (`hoainam9212.github.io/themochilover`) > AWS Amplify (ugly
+    `main.<id>.amplifyapp.com`, free only while $100–200 credits last, then paid).
+  - Blockchain domains (`.crypto`, `.x`, `.nft`, Unstoppable Domains) are "pay once, own forever" but don't open in
+    normal browsers, no Google/email, lost wallet = lost name. Not for the blog. `.net` is a normal yearly TLD.
+  - Recommendation now: deploy to Cloudflare Pages as ONE project (blog at `/`, Mochi Apps at `/apps`), add
+    `themochilover.com` later. Needs the user's Cloudflare login (dashboard Git connect, or `wrangler` on their PC);
+    then rebuild with `--apps-url`/`--blog-url` for the new paths. Waiting for the user to choose.
 
 ## Other things handled this session
 - 都民共済 (Tokyo Kyosai): user + child enrolled 2026-08-24, coverage from 2026-08-25. The 申込内容照会 page
