@@ -91,7 +91,10 @@ Sender notes: `info@kurashi.tepco.co.jp` = bills (keep); `mail@kurashi3.tepco.co
   - 2026-11-30: `tools/build_site.py` builds `site/` (blog at `/`, Mochi Apps at `/apps/`, relative links between them;
     README files left out). `site/` is committed, so Cloudflare Pages needs NO build command: output dir `site`,
     production branch `claude/gifted-fermi-ys7t2x`, project name `themochilover`. Re-run the script after any change.
-    Tested over a local HTTP server: cross links + back links OK, no 404s. Waiting for the user to connect the repo.
+    Tested over a local HTTP server: cross links + back links OK, no 404s.
+  - Cloudflare Pages project created by the user: https://tasks-2ej.pages.dev/ (project name ended up "tasks", not
+    "themochilover"; first deploy used the wrong branch `claude/stoic-darwin-ze602h`, user told to set production branch
+    to `claude/gifted-fermi-ys7t2x`, output dir `site`). This session's proxy blocks *.pages.dev, so the user must check pages.
 
 ## Other things handled this session
 - 都民共済 (Tokyo Kyosai): user + child enrolled 2026-08-24, coverage from 2026-08-25. The 申込内容照会 page
