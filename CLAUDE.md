@@ -102,6 +102,10 @@ Sender notes: `info@kurashi.tepco.co.jp` = bills (keep); `mail@kurashi3.tepco.co
   Plan: APKs go to GitHub Releases; add a line to `releases` and rebuild.
 - The user's projects live in repo `hoainam9212/dev` (branches `nihongo-sensei/*`, `office-neko/*` = Tin Học Cùng Mochi,
   `di-cho-gia-dinh/*`) and repo `hoainam9212/mu-agent` (Vào Hang).
+- Mochi Apps banner (2026-11-30): own `mochi-apps/img/header-image.jpg` (2000x621, Gemini image from the user's prompt):
+  same beige wall + wood shelf style as the blog, but phone with pastel app-icon grid, laptop+keyboard, matcha, notebook,
+  cat figurine/line drawing, daifuku. User wanted generic "many apps" objects (no shopping basket / sakura icon tied to one app).
+  The build script copies a banner from the blog only when the file is missing, so this image is kept.
 - Mochi Apps footer links back to the blog ("The Mochi Lover" in Liên kết only; no icon, same as the blog), `--blog-url`.
 - Both sites: inner pages have a "← Quay lại" link (history.back() when the referrer is the same site, else index.html).
   Don't use `new URL()` in inline onclick: inside handlers `URL` resolves to `document.URL`.

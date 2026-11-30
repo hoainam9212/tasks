@@ -157,7 +157,7 @@ def header(title, body_class, active, banner=False, front=False):
     banner_html = """
 		<div class="content-wrap">
 			<div class="bottom-header-wrapper">
-				<img src="img/header-image.jpg" alt="Đĩa daifuku, chén matcha và ấm trà sắt trên kệ gỗ">
+				<img src="img/header-image.jpg" alt="Kệ gỗ với điện thoại hiện các biểu tượng app, laptop, cốc matcha, sổ tay và đĩa daifuku">
 				<div class="header-txt-wrap">
 					<span class="bottom-header-title">Mochi Apps</span>
 				</div>
