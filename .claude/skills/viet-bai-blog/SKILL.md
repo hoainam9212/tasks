@@ -32,9 +32,12 @@ Xem `references/van-phong.md` trước khi viết: giọng văn, từ nên dùng
 ## Quy trình
 
 1. **Đọc kỹ ý của chủ blog.** Tách ra: chuyện thật (ai, ở đâu, khi nào), loại bánh/trà, cảm xúc muốn truyền tải.
-   **Giữ đúng thông điệp chính của chủ blog.** Chau chuốt câu chữ, không đổi trọng tâm bài
-   (ví dụ chủ blog nói "mình thấy mình may mắn" thì bài xoay quanh sự may mắn, đừng chuyển thành bài về lòng biết ơn).
-   Muốn mở rộng ý thì đề xuất riêng, để chủ blog chọn.
+   **Giữ đúng thông điệp chính của chủ blog.** Được mở rộng, nhưng không đi xa ý:
+   - Ý chính của chủ blog luôn là trọng tâm: nằm ở tiêu đề, từ khóa chính, mở bài và kết bài.
+   - Ý mở rộng chỉ làm nền, đi sát ý chính (ví dụ ý chính "mình thấy mình may mắn" thì có thể thêm sự trân trọng
+     công việc của người khác, hay lời nhắn "bạn cũng may mắn đấy").
+   - Không đổi trọng tâm sang một chủ đề khác (bài nháp đầu tiên đã lệch từ "may mắn" sang "lòng biết ơn": tránh như vậy).
+   - Khi gửi bài, nói rõ ý nào là ý mở rộng để chủ blog giữ hoặc bỏ.
 2. **Không bịa chuyện riêng.** Kỷ niệm, người thân, nơi chốn, cảm xúc "tôi đã…" chỉ lấy từ những gì chủ blog kể.
    Thiếu chi tiết thì hỏi (tối đa 3 câu ngắn) hoặc viết chung chung, không tự thêm sự kiện.
    Thông tin về bánh, trà, công thức, địa danh: kiểm tra bằng nguồn đáng tin (WebSearch) nếu không chắc.

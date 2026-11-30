@@ -160,3 +160,4 @@ Sender notes: `info@kurashi.tepco.co.jp` = bills (keep); `mail@kurashi3.tepco.co
   NOT gratitude; the draft drifted to "lòng biết ơn". Skill updated: keep the owner's main message. Not published; awaiting
   user's choice to rewrite around "may mắn". Open questions in the draft: light stick + road workers detail, "tâm thế khác"
   line, new category "Chuyện thong thả", tea/cake that day, photo.
+- Writing rule (user, 2026-11-30): expanding the idea is OK but don't stray far; owner's main point stays the center.
