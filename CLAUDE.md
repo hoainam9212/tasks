@@ -155,3 +155,8 @@ Sender notes: `info@kurashi.tepco.co.jp` = bills (keep); `mail@kurashi3.tepco.co
 - Skill `.claude/skills/viet-bai-blog/` (SKILL.md, references/van-phong.md, scripts/check_seo.py): Claude is the main writer;
   it polishes the user's ideas into full posts in the blog's voice and runs the SEO + tone checker. No invented personal stories.
 - SEO gap: build_static.py has only <title>; no meta description / Open Graph / canonical yet (offer to add, ask first).
+- Drafts live in `bai-nhap/` (not published). First draft 2026-11-30: `bai-nhap/2026-11-30-ngay-mua-lam-viec-o-nha.md`
+  (telework rainy winter day, traffic guard in raincoat). User feedback: their original point was only "mình thấy mình may mắn",
+  NOT gratitude; the draft drifted to "lòng biết ơn". Skill updated: keep the owner's main message. Not published; awaiting
+  user's choice to rewrite around "may mắn". Open questions in the draft: light stick + road workers detail, "tâm thế khác"
+  line, new category "Chuyện thong thả", tea/cake that day, photo.

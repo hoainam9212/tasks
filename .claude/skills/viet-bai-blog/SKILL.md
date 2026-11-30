@@ -32,13 +32,17 @@ Xem `references/van-phong.md` trước khi viết: giọng văn, từ nên dùng
 ## Quy trình
 
 1. **Đọc kỹ ý của chủ blog.** Tách ra: chuyện thật (ai, ở đâu, khi nào), loại bánh/trà, cảm xúc muốn truyền tải.
+   **Giữ đúng thông điệp chính của chủ blog.** Chau chuốt câu chữ, không đổi trọng tâm bài
+   (ví dụ chủ blog nói "mình thấy mình may mắn" thì bài xoay quanh sự may mắn, đừng chuyển thành bài về lòng biết ơn).
+   Muốn mở rộng ý thì đề xuất riêng, để chủ blog chọn.
 2. **Không bịa chuyện riêng.** Kỷ niệm, người thân, nơi chốn, cảm xúc "tôi đã…" chỉ lấy từ những gì chủ blog kể.
    Thiếu chi tiết thì hỏi (tối đa 3 câu ngắn) hoặc viết chung chung, không tự thêm sự kiện.
    Thông tin về bánh, trà, công thức, địa danh: kiểm tra bằng nguồn đáng tin (WebSearch) nếu không chắc.
 3. **Chọn từ khóa chính** (1 cụm, tiếng Việt có dấu, đúng cách người đọc gõ trên Google, ví dụ
    "cách làm daifuku", "trà gạo rang genmaicha"). Thêm 2–4 từ khóa phụ gần nghĩa. Đề xuất cho chủ blog nếu họ chưa có.
 4. **Viết bài** theo cấu trúc trong `references/van-phong.md`, dưới dạng Markdown có front matter (mẫu bên dưới).
-   Lưu nháp vào thư mục scratchpad, không ghi thẳng vào blog.
+   Lưu nháp vào `bai-nhap/YYYY-MM-DD-<slug>.md` trong repo (thư mục này không nằm trong `site/`, nên không bị đăng).
+   Không ghi thẳng vào blog. Chủ blog bảo "lưu lại" thì commit và push bản nháp.
 5. **Chạy kiểm tra SEO**:
    ```bash
    python3 .claude/skills/viet-bai-blog/scripts/check_seo.py <file-nháp.md>
