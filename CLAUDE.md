@@ -87,7 +87,11 @@ Sender notes: `info@kurashi.tepco.co.jp` = bills (keep); `mail@kurashi3.tepco.co
     normal browsers, no Google/email, lost wallet = lost name. Not for the blog. `.net` is a normal yearly TLD.
   - Recommendation now: deploy to Cloudflare Pages as ONE project (blog at `/`, Mochi Apps at `/apps`), add
     `themochilover.com` later. Needs the user's Cloudflare login (dashboard Git connect, or `wrangler` on their PC);
-    then rebuild with `--apps-url`/`--blog-url` for the new paths. Waiting for the user to choose.
+    then rebuild with `--apps-url`/`--blog-url` for the new paths.
+  - 2026-11-30: `tools/build_site.py` builds `site/` (blog at `/`, Mochi Apps at `/apps/`, relative links between them;
+    README files left out). `site/` is committed, so Cloudflare Pages needs NO build command: output dir `site`,
+    production branch `claude/gifted-fermi-ys7t2x`, project name `themochilover`. Re-run the script after any change.
+    Tested over a local HTTP server: cross links + back links OK, no 404s. Waiting for the user to connect the repo.
 
 ## Other things handled this session
 - 都民共済 (Tokyo Kyosai): user + child enrolled 2026-08-24, coverage from 2026-08-25. The 申込内容照会 page

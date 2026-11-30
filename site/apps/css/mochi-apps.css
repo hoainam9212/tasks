@@ -1,0 +1,59 @@
+/* Mochi Apps additions on top of the MinimalistBlogger theme. */
+.bottom-header-wrapper img { display: block; width: 100%; }
+.bottom-header-wrapper::after {
+	content: ""; position: absolute; inset: 0;
+	background: linear-gradient(90deg, rgba(48, 38, 30, 0), rgba(48, 38, 30, .28) 50%, rgba(48, 38, 30, 0));
+}
+.header-txt-wrap { z-index: 1; text-shadow: 0 1px 12px rgba(0, 0, 0, .3); }
+.skip-link.screen-reader-text:focus {
+	clip: auto; height: auto; width: auto; position: absolute; left: 6px; top: 7px;
+	z-index: 100000; background: #fff; padding: 12px 20px; display: block;
+}
+
+.app-card-head { display: flex; align-items: center; gap: 18px; margin-bottom: 14px; }
+.app-card-head .entry-header { margin: 0; text-align: left; }
+.app-card-head .entry-title { margin: 0 0 6px; text-align: left; }
+.app-icon { flex: none; display: block; border-radius: 22%; box-shadow: 0 2px 8px rgba(0, 0, 0, .12); }
+.app-icon-md { width: 64px; height: 64px; }
+.app-icon-lg { width: 88px; height: 88px; }
+.app-icon-fa { display: flex; align-items: center; justify-content: center; background: #e9f3e6; color: #4d8a43; }
+.app-icon-md.app-icon-fa { font-size: 30px; }
+.app-icon-lg.app-icon-fa { font-size: 40px; }
+
+.app-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.app-badge { font-size: 12px; line-height: 1; padding: 5px 9px; border-radius: 999px; font-weight: 500; }
+.s-apk { background: #e6f4ea; color: #1e6b34; }
+.s-web { background: #e7f0fb; color: #1d5594; }
+.s-pilot { background: #fdf1dc; color: #8a5a00; }
+.s-dev { background: #efefef; color: #555; }
+
+.app-summary { font-size: 14px; color: #777; }
+.app-lead { font-size: 17px; }
+
+.dl-box { background: #faf7f3; border: 1px solid #eee5da; border-radius: 6px; padding: 18px; margin: 20px 0 28px; }
+.dl-button {
+	display: inline-flex; align-items: center; gap: 8px; margin: 0 10px 10px 0;
+	padding: 12px 20px; border-radius: 4px; background: #3d8b4f; color: #fff !important;
+	font-weight: 600; text-decoration: none !important;
+}
+.dl-button:hover { background: #2f7240; }
+.dl-button.dl-web { background: #2f6db5; }
+.dl-button.dl-web:hover { background: #255a97; }
+.dl-button.is-disabled { background: #d9d4ce; color: #6f6a64 !important; cursor: not-allowed; }
+.dl-hint { font-size: 14px; color: #666; margin: 4px 0 0; }
+
+.app-facts { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
+.app-facts th, .app-facts td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #eee; vertical-align: top; }
+.app-facts th { width: 38%; font-weight: 600; color: #555; }
+.rel-list { list-style: none; margin-left: 0; padding-left: 0; }
+.rel-list > li { border-left: 3px solid #e3d6c6; padding: 2px 0 2px 14px; margin-bottom: 16px; }
+.rel-date { color: #888; font-size: 14px; margin-left: 6px; }
+.rel-list ul { margin-top: 6px; }
+
+@media (max-width: 600px) {
+	.app-icon-lg { width: 64px; height: 64px; }
+	.app-facts th { width: 42%; }
+}
+.back-link { margin: 0 0 18px; font-size: 15px; }
+.back-link a { text-decoration: none; color: #555; }
+.back-link a:hover, .back-link a:focus { color: #000; text-decoration: underline; }
