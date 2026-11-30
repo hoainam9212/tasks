@@ -95,6 +95,16 @@ Sender notes: `info@kurashi.tepco.co.jp` = bills (keep); `mail@kurashi3.tepco.co
   - Cloudflare Pages project created by the user: https://tasks-2ej.pages.dev/ (project name ended up "tasks", not
     "themochilover"; first deploy used the wrong branch `claude/stoic-darwin-ze602h`, user told to set production branch
     to `claude/gifted-fermi-ys7t2x`, output dir `site`). This session's proxy blocks *.pages.dev, so the user must check pages.
+  - Pushed bafbc9e to trigger a rebuild on the right branch; user has not yet confirmed the pages work.
+  - User wants the address `themochilover.pages.dev`. Renaming a Pages project does NOT change its *.pages.dev address,
+    so the plan given: create a NEW Pages project named `themochilover` (Continue to Pages › Import Git repo
+    `hoainam9212/tasks`, production branch `claude/gifted-fermi-ys7t2x`, framework None, no build command, output `site`),
+    check https://themochilover.pages.dev/ and /apps/, then delete the old `tasks` project. If the name is taken
+    (address gets a suffix), try `the-mochi-lover` / `mochilover`. Waiting for the user to report the new address.
+  - Dashboard note: Workers & Pages › Create now opens the Workers flow (has "Deploy command: npx wrangler deploy");
+    Pages is via the small "Need to use the legacy Pages workflow? Continue to Pages" link at the bottom.
+  - Repo `hoainam9212/tasks` is PUBLIC and CLAUDE.md holds personal info; advised the user to make it Private
+    (Settings › Change visibility). Not confirmed yet.
 
 ## Other things handled this session
 - 都民共済 (Tokyo Kyosai): user + child enrolled 2026-08-24, coverage from 2026-08-25. The 申込内容照会 page
