@@ -141,3 +141,17 @@ Sender notes: `info@kurashi.tepco.co.jp` = bills (keep); `mail@kurashi3.tepco.co
   `--out <scratch copy>` and `--apps-url`/`--blog-url` set to the other Artifact URL, add target="_blank" to those links,
   make preview.html from index.html (head without meta + script setting body class + body), publish with the other pages in `files`.
 - Run Playwright screenshot scripts from the scratchpad, not the repo root (stray `ma/` folders appeared twice).
+
+## Blog direction + writing skill (2026-11-30)
+- Old Bluehost content is gone: hosting "WordPress Basic Hosting THEMOCHILOVER.COM" got a final deletion notice 2025-02-04;
+  user confirmed the Bluehost account shows no hosting (only the old domain entry). Wayback/archive.org is blocked by this
+  environment's network (update_environment to allow it was rejected twice); user thinks Wayback has nothing anyway.
+- Blog theme from the user (their own poem): "Nếu bạn thấy ngoài kia vội vàng quá / Ngồi lại đây ăn bánh uống trà /
+  Đôi ba câu chuyện cho tâm hồn thong thả / Gặp nhau rồi liệu có lỡ rời xa". Topics: bánh, trà, sống chậm, but hopeful,
+  loving life, still striving (never pessimistic).
+- User decision: KEEP the old theme, site title, tagline, categories as they are. The poem goes into the About page and/or a
+  first "Lời chào" post (recommended both; About first). NOT done yet: user said don't edit the blog yet. Ask before editing.
+- Ask/recommend before building things (user: "bạn có recommend gì không đã").
+- Skill `.claude/skills/viet-bai-blog/` (SKILL.md, references/van-phong.md, scripts/check_seo.py): Claude is the main writer;
+  it polishes the user's ideas into full posts in the blog's voice and runs the SEO + tone checker. No invented personal stories.
+- SEO gap: build_static.py has only <title>; no meta description / Open Graph / canonical yet (offer to add, ask first).
