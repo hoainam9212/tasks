@@ -6,8 +6,9 @@ Edit APPS below, then run from the repo root:
     python3 tools/build_mochi_apps.py
 
 To publish a new APK version:
-  1. Upload the .apk to a GitHub Release (github.com/<owner>/<repo>/releases/new).
-  2. Copy the .apk download link and add a line at the TOP of that app's "releases" list:
+  1. Copy the .apk into mochi-apps/apk/<Name>-<version>.apk (Cloudflare Pages serves it, max 25 MiB per file),
+     or upload it to a GitHub Release (cloud sessions are not allowed to create releases).
+  2. Add a line at the TOP of that app's "releases" list; url is "apk/<file>.apk" or the release link:
          {"version": "1.7.0", "date": "2026-12-01", "url": "https://github.com/.../app-release.apk",
           "size": "38 MB", "notes": ["Thêm ...", "Sửa lỗi ..."]},
   3. Run the script again, commit and push.
@@ -35,8 +36,8 @@ out = args.out
 SITE_NAME = "Mochi Apps"
 TAGLINE = "Nơi tải và theo dõi các ứng dụng nhà Mochi"
 YEAR = "2026"
-SAMPLE_NOTE = ("Đây là trang mẫu. Thông tin phiên bản lấy từ mã nguồn trong repo; "
-               "chưa app nào được đưa file APK lên, nên các nút tải đang tắt.")
+SAMPLE_NOTE = ("Thông tin phiên bản lấy từ mã nguồn trong repo. "
+               "App nào chưa có file APK thì nút tải đang tắt.")
 
 STATUS = {
     "apk": ("Android (APK)", "s-apk"),
@@ -69,8 +70,12 @@ APPS = [
         ],
         "web": None,
         "releases": [
-            {"version": "1.6.9", "date": None, "url": None, "size": None,
-             "notes": ["Phiên bản hiện có trong mã nguồn. Build bằng <code>npm run android:apk</code> rồi đưa lên GitHub Releases."]},
+            {"version": "1.6.9", "date": "2026-11-27", "url": "apk/NihongoSensei-1.6.9.apk", "size": "6,3 MB",
+             "notes": ["Gom 14 trang thành 5 nhóm: Trang chủ · Học · BJT · Ôn tập · Tôi",
+                       "Nút <strong>Tiếp tục</strong> trên trang chủ: quay lại đúng bài hoặc câu sách đang làm dở",
+                       "Nhấn giữ icon app: lối tắt Tiếp tục / Sách BJT / Ôn tập hôm nay",
+                       "Business: kịch bản đề xuất tăng tester với khách hàng",
+                       "Cài đè lên bản cũ, không cần gỡ app: tiến độ học vẫn giữ nguyên"]},
         ],
     },
     {
