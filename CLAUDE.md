@@ -125,6 +125,7 @@ Sender notes: `info@kurashi.tepco.co.jp` = bills (keep); `mail@kurashi3.tepco.co
 - Download box has a QR code on the right (user asked 2026-12-01): SVG in `img/qr/`, made at build time with `segno`
   (`pip install segno`, needed only for a new link), pointing to the absolute link under `--site-url`
   (default https://themochilover.pages.dev/apps/). Hidden at ≤600px (useless on the phone itself).
+  No caption under the QR — the user removed "Quét bằng điện thoại…"; don't add text back.
 - The user's projects live in repo `hoainam9212/dev` (branches `nihongo-sensei/*`, `office-neko/*` = Tin Học Cùng Mochi,
   `di-cho-gia-dinh/*`) and repo `hoainam9212/mu-agent` (Vào Hang).
 - Mochi Apps banner (2026-11-30): own `mochi-apps/img/header-image.jpg` (2000x621, Gemini image from the user's prompt):
