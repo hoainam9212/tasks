@@ -133,7 +133,7 @@ MENU = [
 e = html.escape
 
 
-def qr_html(target, label):
+def qr_html(target):
     """QR code (SVG file in img/qr/) beside the download button, for opening the link on a phone from a computer.
     Needs `pip install segno` only when the file is not there yet; existing files are reused."""
     link = urljoin(args.site_url, target)
@@ -146,8 +146,7 @@ def qr_html(target, label):
             raise SystemExit(f"Missing {path}: run `pip install segno` and build again")
         path.parent.mkdir(parents=True, exist_ok=True)
         segno.make(link, error="m").save(str(path), scale=4, border=2, dark="#222", light="#fff")
-    return (f'<figure class="dl-qr"><img src="{name}" alt="Mã QR: {e(link)}" width="132" height="132">'
-            f'<figcaption>{label}</figcaption></figure>')
+    return f'<figure class="dl-qr"><img src="{name}" alt="Mã QR: {e(link)}" width="132" height="132"></figure>'
 
 
 def date_vi(d):
@@ -384,9 +383,9 @@ def download_box(app):
         hint = '<p class="dl-hint">Trên Chrome/Edge: mở bản web, vào Cài đặt › Ứng dụng › Cài vào máy. Trên điện thoại: menu trình duyệt › Thêm vào màn hình chính.</p>'
     qr = ""
     if r and r["url"]:
-        qr = qr_html(r["url"], "Quét bằng điện thoại để tải APK")
+        qr = qr_html(r["url"])
     elif app["web"]:
-        qr = qr_html(app["web"], "Quét để mở trên điện thoại")
+        qr = qr_html(app["web"])
     return f'<div class="dl-box"><div class="dl-main">{"".join(rows)}{hint}</div>{qr}</div>'
 
 
@@ -540,7 +539,6 @@ CSS = """/* Mochi Apps additions on top of the MinimalistBlogger theme. */
 .dl-main { flex: 1; min-width: 0; }
 .dl-qr { margin: 0; text-align: center; flex: none; }
 .dl-qr img { display: block; width: 132px; height: 132px; margin: 0 auto; background: #fff; border-radius: 4px; }
-.dl-qr figcaption { font-size: 12px; color: #777; margin-top: 4px; max-width: 132px; line-height: 1.3; }
 
 .app-facts { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
 .app-facts th, .app-facts td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #eee; vertical-align: top; }
