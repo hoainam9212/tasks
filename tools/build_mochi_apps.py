@@ -22,12 +22,15 @@ import re
 import html
 import shutil
 from pathlib import Path
+from urllib.parse import urljoin
 
 ROOT = Path(__file__).resolve().parent.parent
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument("--out", type=Path, default=ROOT / "mochi-apps", help="output folder")
 ap.add_argument("--theme-site", type=Path, default=ROOT / "minimalistblogger-static",
                 help="static theme folder to copy style.css / fonts / js from")
+ap.add_argument("--site-url", default="https://themochilover.pages.dev/apps/",
+                help="public address of this folder; QR codes point to absolute links under it")
 ap.add_argument("--blog-url", default="../minimalistblogger-static/index.html",
                 help="link back to The Mochi Lover blog (default: sibling folder in this repo)")
 args = ap.parse_args()
@@ -128,6 +131,23 @@ MENU = [
 ]
 
 e = html.escape
+
+
+def qr_html(target, label):
+    """QR code (SVG file in img/qr/) beside the download button, for opening the link on a phone from a computer.
+    Needs `pip install segno` only when the file is not there yet; existing files are reused."""
+    link = urljoin(args.site_url, target)
+    name = "img/qr/" + re.sub(r"[^A-Za-z0-9.-]+", "-", target.split("://")[-1]).strip("-") + ".svg"
+    path = out / name
+    if not path.exists():
+        try:
+            import segno
+        except ImportError:
+            raise SystemExit(f"Missing {path}: run `pip install segno` and build again")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        segno.make(link, error="m").save(str(path), scale=4, border=2, dark="#222", light="#fff")
+    return (f'<figure class="dl-qr"><img src="{name}" alt="Mã QR: {e(link)}" width="132" height="132">'
+            f'<figcaption>{label}</figcaption></figure>')
 
 
 def date_vi(d):
@@ -362,7 +382,12 @@ def download_box(app):
         hint = '<p class="dl-hint">Lần đầu cài file APK? Xem <a href="cai-apk.html">hướng dẫn cài</a>.</p>'
     elif app["web"]:
         hint = '<p class="dl-hint">Trên Chrome/Edge: mở bản web, vào Cài đặt › Ứng dụng › Cài vào máy. Trên điện thoại: menu trình duyệt › Thêm vào màn hình chính.</p>'
-    return f'<div class="dl-box">{"".join(rows)}{hint}</div>'
+    qr = ""
+    if r and r["url"]:
+        qr = qr_html(r["url"], "Quét bằng điện thoại để tải APK")
+    elif app["web"]:
+        qr = qr_html(app["web"], "Quét để mở trên điện thoại")
+    return f'<div class="dl-box"><div class="dl-main">{"".join(rows)}{hint}</div>{qr}</div>'
 
 
 def releases_html(app):
@@ -511,6 +536,11 @@ CSS = """/* Mochi Apps additions on top of the MinimalistBlogger theme. */
 .dl-button.dl-web:hover { background: #255a97; }
 .dl-button.is-disabled { background: #d9d4ce; color: #6f6a64 !important; cursor: not-allowed; }
 .dl-hint { font-size: 14px; color: #666; margin: 4px 0 0; }
+.dl-box { display: flex; align-items: center; gap: 20px; }
+.dl-main { flex: 1; min-width: 0; }
+.dl-qr { margin: 0; text-align: center; flex: none; }
+.dl-qr img { display: block; width: 132px; height: 132px; margin: 0 auto; background: #fff; border-radius: 4px; }
+.dl-qr figcaption { font-size: 12px; color: #777; margin-top: 4px; max-width: 132px; line-height: 1.3; }
 
 .app-facts { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
 .app-facts th, .app-facts td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #eee; vertical-align: top; }
@@ -523,6 +553,7 @@ CSS = """/* Mochi Apps additions on top of the MinimalistBlogger theme. */
 @media (max-width: 600px) {
 	.app-icon-lg { width: 64px; height: 64px; }
 	.app-facts th { width: 42%; }
+	.dl-qr { display: none; }  /* on the phone itself a QR is useless */
 }
 .back-link { margin: 0 0 18px; font-size: 15px; }
 .back-link a { text-decoration: none; color: #555; }
