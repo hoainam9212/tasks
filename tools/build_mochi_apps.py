@@ -132,7 +132,7 @@ APPS = [
         "short": "Lịch học 28 ngày để thi chứng chỉ Claude Certified Developer – Foundations: mỗi ngày một bài, làm xong mới qua ngày.",
         "status": ["apk", "locked"],
         "facts": [
-            ("Phiên bản", "1.4"),
+            ("Phiên bản", "1.5"),
             ("Nền tảng", "Android 10 trở lên, hoặc trình duyệt trên máy tính"),
             ("Mạng", "App học được khi mất mạng; có mạng thì tự đồng bộ giữa điện thoại và máy tính"),
             ("Ghi chú", "Dự án học cá nhân, không phải sản phẩm của Anthropic"),
@@ -147,6 +147,8 @@ APPS = [
         "web": None,
         "locked": "https://ccdv-30-ngay.lehoainam-htd.workers.dev/",
         "releases": [
+            {"version": "1.5", "date": "2026-12-25", "url": None,
+             "notes": ["Bài học viết lại cho dễ đọc, mở bài bằng tình huống thật", "Mỗi bài có thêm các dạng câu hay hỏi và tiếng Anh trong đề", "Soát lại kiến thức, bản dịch câu hỏi và bài thực hành"]},
             {"version": "1.4", "date": "2026-12-25", "url": None,
              "notes": ["Thêm tab Ôn tập: câu sai và ý cần nhớ", "Số ngày dự phòng tính theo ngày thi"]},
             {"version": "1.3", "date": "2026-12-25", "url": None,
