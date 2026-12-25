@@ -47,6 +47,7 @@ STATUS = {
     "web": ("Web, cài được như app", "s-web"),
     "pilot": ("Bản thử nghiệm", "s-pilot"),
     "dev": ("Đang phát triển", "s-dev"),
+    "locked": ("Riêng tư, cần mật khẩu", "s-dev"),
 }
 
 APPS = [
@@ -121,6 +122,38 @@ APPS = [
         ],
         "web": None,
         "releases": [],
+    },
+    {
+        # Private: the APK and the web version must never be published here (purchased content, personal sync key).
+        # "locked" is the owner's password-protected page (Cloudflare Worker, not in this repo).
+        "slug": "ccdv-30-ngay",
+        "name": "30 ngày CCDV-F",
+        "icon": "img/icons/ccdv-30-ngay.png",
+        "short": "Lịch học 28 ngày để thi chứng chỉ Claude Certified Developer – Foundations: mỗi ngày một bài, làm xong mới qua ngày.",
+        "status": ["apk", "locked"],
+        "facts": [
+            ("Phiên bản", "1.4"),
+            ("Nền tảng", "Android 10 trở lên, hoặc trình duyệt trên máy tính"),
+            ("Mạng", "App học được khi mất mạng; có mạng thì tự đồng bộ giữa điện thoại và máy tính"),
+            ("Ghi chú", "Dự án học cá nhân, không phải sản phẩm của Anthropic"),
+        ],
+        "features": [
+            "24 bài học theo 24 mục tiêu của đề cương, đọc từng phần ngắn",
+            "Mỗi ngày: ôn, học, kiểm; câu sai tự quay lại",
+            "Lỡ ngày thì lịch tự dời và báo còn kịp ngày thi hay không",
+            "Hai lần thi thử 70 câu, 120 phút, đúng tỷ trọng từng phần",
+            "Tab Ôn tập: làm lại câu sai và tự nhớ lại các ý chính",
+        ],
+        "web": None,
+        "locked": "https://ccdv-30-ngay.lehoainam-htd.workers.dev/",
+        "releases": [
+            {"version": "1.4", "date": "2026-12-25", "url": None,
+             "notes": ["Thêm tab Ôn tập: câu sai và ý cần nhớ", "Số ngày dự phòng tính theo ngày thi"]},
+            {"version": "1.3", "date": "2026-12-25", "url": None,
+             "notes": ["Tự đồng bộ tiến độ giữa điện thoại và máy tính"]},
+            {"version": "1.2", "date": "2026-12-25", "url": None,
+             "notes": ["Bài học chia thành từng phần ngắn", "Màn hình kết quả sau mỗi ngày"]},
+        ],
     },
 ]
 
@@ -333,6 +366,8 @@ def page(title, body_class, active, main_html, banner=False, front=False):
 
 def summary_line(app):
     r = latest(app)
+    if app.get("locked"):
+        return f'Phiên bản {r["version"]} · cần mật khẩu'
     if r:
         return f'Phiên bản {r["version"]}' + (" · có file APK" if r["url"] else " · chưa có file APK")
     if app["web"]:
@@ -365,6 +400,12 @@ def index_page():
 
 def download_box(app):
     r = latest(app)
+    if app.get("locked"):
+        base = app["locked"]
+        return (f'<div class="dl-box"><div class="dl-main">'
+                f'<a class="dl-button" href="{e(base)}apk" rel="noopener"><i class="fa fa-lock" aria-hidden="true"></i> Tải APK {r["version"]}</a>'
+                f'<a class="dl-button dl-web" href="{e(base)}hoc" target="_blank" rel="noopener"><i class="fa fa-lock" aria-hidden="true"></i> Mở bản web</a>'
+                f'<p class="dl-hint">Lần đầu cài file APK? Xem <a href="cai-apk.html">hướng dẫn cài</a>.</p></div>{qr_html(base)}</div>')
     rows = []
     if r:
         if r["url"]:

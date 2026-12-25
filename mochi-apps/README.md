@@ -1,6 +1,7 @@
 # Mochi Apps – trang tải app
 
-Trang tĩnh (theme MinimalistBlogger) liệt kê các app: Nihongo Sensei, Tin Học Cùng Mochi, Đi Chợ Chung.
+Trang tĩnh (theme MinimalistBlogger) liệt kê các app: Nihongo Sensei, Tin Học Cùng Mochi, Đi Chợ Chung, 30 ngày CCDV-F
+(riêng tư: chỉ link tới trang có khóa, không bỏ APK/web vào đây).
 Mỗi app có trang riêng: nút tải, thông tin, tính năng, lịch sử phiên bản. Có trang hướng dẫn cài APK (`cai-apk.html`).
 Chân trang có link quay về blog The Mochi Lover (mục Liên kết); mặc định trỏ `../minimalistblogger-static/index.html`,
 đổi bằng `--blog-url https://...` khi đưa lên tên miền thật.
