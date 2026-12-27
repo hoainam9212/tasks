@@ -124,6 +124,33 @@ APPS = [
         "releases": [],
     },
     {
+        # Private, same rules as ccdv-30-ngay below: the owner's own prep books are inside.
+        "slug": "bjt-j1",
+        "name": "BJT J1",
+        "icon": "img/icons/bjt-j1.png",
+        "short": "Giáo trình 84 bài trong 12 tuần để thi BJT mức J1: mỗi ngày một bài, làm xong là nghỉ.",
+        "status": ["apk", "locked"],
+        "facts": [
+            ("Phiên bản", "1.0"),
+            ("Nền tảng", "Android 10 trở lên, hoặc trình duyệt trên máy tính"),
+            ("Mạng", "App học được khi mất mạng; có mạng thì tự đồng bộ giữa điện thoại và máy tính"),
+            ("Ghi chú", "Dự án học cá nhân, không phải sản phẩm của đơn vị tổ chức kỳ thi BJT"),
+        ],
+        "features": [
+            "Mỗi ngày: ôn thẻ, từ mới, điểm học, luyện đề, ba câu chốt",
+            "Phần bắt buộc khoảng 40 phút, phần mở rộng tùy sức",
+            "Bốn lần thi thử 80 câu, 105 phút, băng phát một lần như thi thật",
+            "Câu sai tự gom lại để làm lại vào Chủ nhật",
+            "Điểm theo chín dạng đề, chỉ ra dạng đang yếu",
+        ],
+        "web": None,
+        "locked": "https://bjt-j1.lehoainam-htd.workers.dev/",
+        "releases": [
+            {"version": "1.0", "date": "2026-12-27", "url": None,
+             "notes": ["Bản đầu tiên"]},
+        ],
+    },
+    {
         # Private: the APK and the web version must never be published here (purchased content, personal sync key).
         # "locked" is the owner's password-protected page (Cloudflare Worker, not in this repo).
         "slug": "ccdv-30-ngay",
