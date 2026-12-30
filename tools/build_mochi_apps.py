@@ -107,13 +107,14 @@ APPS = [
     {
         "slug": "di-cho-chung",
         "name": "Đi Chợ Chung",
-        "icon": None,
+        "icon": "img/icons/di-cho-chung.png",
         "short": "App đi chợ cho hai vợ chồng: chọn món, gửi sang máy kia, tick khi nhặt hàng ở siêu thị.",
-        "status": ["dev"],
+        "status": ["apk"],
         "facts": [
-            ("Nền tảng", "Android"),
-            ("Tiến độ", "Đã xong thiết kế và kế hoạch, chưa bắt đầu code (0/13 việc)"),
-            ("Mã nguồn", "nhánh <code>di-cho-gia-dinh/master</code>"),
+            ("Phiên bản", "1.0.2 (versionCode 3)"),
+            ("Nền tảng", "Android 10 trở lên"),
+            ("Tiến độ", "Đã xong 12/13 việc, còn thử trên điện thoại thật"),
+            ("Mã nguồn", "nhánh <code>di-cho-gia-dinh/feat/v1</code>"),
         ],
         "features": [
             "Chọn món từ danh mục có ảnh, gửi danh sách sang máy kia",
@@ -121,7 +122,14 @@ APPS = [
             "Lưu siêu thị quen, nhắc khi đi ngang qua",
         ],
         "web": None,
-        "releases": [],
+        "releases": [
+            # 34.7 MB is over the 25 MiB Cloudflare Pages limit, so the file is on GitHub Releases (repo dev).
+            {"version": "1.0.2", "date": "2026-12-01",
+             "url": "https://github.com/hoainam9212/dev/releases/download/di-cho-chung-v1.0.2/DiChoChung-1.0.2.apk",
+             "size": "34,7 MB",
+             "notes": ["Chỉ báo “Đang ở siêu thị” khi vị trí GPS mới xác nhận đang ở trong siêu thị",
+                       "Cài đè lên bản cũ, không gỡ app"]},
+        ],
     },
     {
         # Private, same rules as ccdv-30-ngay below: the owner's own prep books are inside.

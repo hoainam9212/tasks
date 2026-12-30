@@ -115,7 +115,7 @@ Sender notes: `info@kurashi.tepco.co.jp` = bills (keep); `mail@kurashi3.tepco.co
 ## Mochi Apps (app download page, added 2026-11-28)
 - `mochi-apps/` built by `tools/build_mochi_apps.py` (data in `APPS`): Nihongo Sensei (v1.6.9, minSdk 22),
   Tin Học Cùng Mochi (web PWA https://mochi-office.pages.dev, no APK),
-  Đi Chợ Chung (design only, 0/13 tasks).
+  Đi Chợ Chung (v1.0.2, minSdk 29; 34.7 MB APK is on GitHub Releases of repo dev, tag `di-cho-chung-v1.0.2`).
 - 2026-12-01: Nihongo Sensei 1.6.9 APK published IN the site: `mochi-apps/apk/NihongoSensei-1.6.9.apk` (6,620,358 bytes,
   sha256 99f026ff…094d, checked: manifest 1.6.9/35, signed CN=Nihongo Sensei), url `apk/NihongoSensei-1.6.9.apk`.
   Cloud sessions get HTTP 403 creating GitHub Releases, so APKs live in the repo (Cloudflare Pages max 25 MiB/file).
