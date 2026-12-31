@@ -132,6 +132,35 @@ APPS = [
         ],
     },
     {
+        "slug": "vao-hang",
+        "name": "Vào Hang",
+        "icon": "img/icons/vao-hang.png",
+        "short": "App cho hội fan Manchester United: MU thua thì cả hội vào hang nâng cốc an ủi nhau, MU thắng thì cùng ra khỏi hang.",
+        "status": ["apk", "pilot"],
+        "facts": [
+            ("Phiên bản", "0.2.0 (versionCode 2)"),
+            ("Nền tảng", "Android 8.0 trở lên"),
+            ("Mạng", "Cần mạng để theo dõi trận và nhận thông báo"),
+            ("Mã nguồn", "repo <code>mu-agent</code>"),
+            ("Ghi chú", "App do fan tự làm, không phải sản phẩm của Manchester United"),
+        ],
+        "features": [
+            "Hang tự mở sau trận MU thua, chỉ đóng khi MU thắng",
+            "Lập hội anh em bằng mã mời, nâng cốc “Zô” bằng một chạm",
+            "Lửa trại cháy 30 phút sau trận rồi tự tắt",
+            "Nhân vật trong hang ngủ, ăn, tâng bóng theo giờ thật",
+            "Thông báo chỉ gọi người đang thức",
+        ],
+        "web": None,
+        "releases": [
+            {"version": "0.2.0", "date": "2026-12-31", "url": "apk/VaoHang-0.2.0.apk", "size": "14,9 MB",
+             "notes": ["Nhân vật thức và ngủ theo giờ thật, không còn lúc nào cũng ngủ",
+                       "Thêm hoạt động: vươn vai, ăn, tâng bóng, xem phiến đá",
+                       "Hang có thêm cảnh ban ngày",
+                       "Cài đè lên bản cũ, không cần gỡ app"]},
+        ],
+    },
+    {
         # Private, same rules as ccdv-30-ngay below: the owner's own prep books are inside.
         "slug": "bjt-j1",
         "name": "BJT J1",
