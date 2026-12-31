@@ -159,6 +159,32 @@ APPS = [
         ],
     },
     {
+        # Private, same rules as ccdv-30-ngay below: only a link to the owner's locked page, never the web file itself.
+        "slug": "ccar-30-ngay",
+        "name": "30 ngày CCAR-F",
+        "icon": "img/icons/ccar-30-ngay.png",
+        "short": "Lịch học 28 ngày để thi chứng chỉ Claude Certified Architect – Foundations: mỗi ngày một bài, làm xong mới qua ngày.",
+        "status": ["locked"],
+        "facts": [
+            ("Phiên bản", "1.0"),
+            ("Nền tảng", "Trình duyệt trên điện thoại và máy tính"),
+            ("Mạng", "Cần mạng để mở trang và đồng bộ giữa điện thoại và máy tính"),
+            ("Ghi chú", "Dự án học cá nhân, không phải sản phẩm của Anthropic"),
+        ],
+        "features": [
+            "30 bài học theo 30 mục tiêu của đề cương",
+            "Mỗi ngày: ôn, học, kiểm; câu sai tự quay lại",
+            "Hai lần thi thử 60 câu, 120 phút, đúng tỷ trọng từng phần",
+            "Tự đồng bộ tiến độ giữa điện thoại và máy tính",
+        ],
+        "web": None,
+        "locked": "https://ccar-30-ngay.lehoainam-htd.workers.dev/",
+        "releases": [
+            {"version": "1.0", "date": "2026-12-31", "url": None,
+             "notes": ["Bản đầu tiên"]},
+        ],
+    },
+    {
         # Private: the APK and the web version must never be published here (purchased content, personal sync key).
         # "locked" is the owner's password-protected page (Cloudflare Worker, not in this repo).
         "slug": "ccdv-30-ngay",
@@ -441,6 +467,10 @@ def download_box(app):
     r = latest(app)
     if app.get("locked"):
         base = app["locked"]
+        if "apk" not in app["status"]:  # web only: no APK button
+            return (f'<div class="dl-box"><div class="dl-main">'
+                    f'<a class="dl-button dl-web" href="{e(base)}hoc" target="_blank" rel="noopener"><i class="fa fa-lock" aria-hidden="true"></i> Mở bản web</a>'
+                    f'</div>{qr_html(base)}</div>')
         return (f'<div class="dl-box"><div class="dl-main">'
                 f'<a class="dl-button" href="{e(base)}apk" rel="noopener"><i class="fa fa-lock" aria-hidden="true"></i> Tải APK {r["version"]}</a>'
                 f'<a class="dl-button dl-web" href="{e(base)}hoc" target="_blank" rel="noopener"><i class="fa fa-lock" aria-hidden="true"></i> Mở bản web</a>'
