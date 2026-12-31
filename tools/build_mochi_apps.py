@@ -164,11 +164,11 @@ APPS = [
         "name": "30 ngày CCAR-F",
         "icon": "img/icons/ccar-30-ngay.png",
         "short": "Lịch học 28 ngày để thi chứng chỉ Claude Certified Architect – Foundations: mỗi ngày một bài, làm xong mới qua ngày.",
-        "status": ["locked"],
+        "status": ["apk", "locked"],
         "facts": [
             ("Phiên bản", "1.0"),
-            ("Nền tảng", "Trình duyệt trên điện thoại và máy tính"),
-            ("Mạng", "Cần mạng để mở trang và đồng bộ giữa điện thoại và máy tính"),
+            ("Nền tảng", "Android 10 trở lên, hoặc trình duyệt trên máy tính"),
+            ("Mạng", "App học được khi mất mạng; có mạng thì tự đồng bộ giữa điện thoại và máy tính"),
             ("Ghi chú", "Dự án học cá nhân, không phải sản phẩm của Anthropic"),
         ],
         "features": [
@@ -181,7 +181,7 @@ APPS = [
         "locked": "https://ccar-30-ngay.lehoainam-htd.workers.dev/",
         "releases": [
             {"version": "1.0", "date": "2026-12-31", "url": None,
-             "notes": ["Bản đầu tiên"]},
+             "notes": ["Bản đầu tiên: app Android và bản web"]},
         ],
     },
     {
