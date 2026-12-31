@@ -136,10 +136,11 @@ APPS = [
         "name": "Vào Hang",
         "icon": "img/icons/vao-hang.png",
         "short": "App cho hội fan Manchester United: MU thua thì cả hội vào hang nâng cốc an ủi nhau, MU thắng thì cùng ra khỏi hang.",
-        "status": ["apk", "pilot"],
+        "status": ["apk", "web", "pilot"],
         "facts": [
             ("Phiên bản", "0.2.1 (versionCode 3)"),
-            ("Nền tảng", "Android 8.0 trở lên"),
+            ("Nền tảng", "Android 8.0 trở lên (APK); iPhone iOS 16.4 trở lên (bản web)"),
+            ("Cài trên iPhone", "Mở bản web bằng Safari, bấm Chia sẻ, chọn “Thêm vào MH chính”"),
             ("Mạng", "Cần mạng để theo dõi trận và nhận thông báo"),
             ("Mã nguồn", "repo <code>mu-agent</code>"),
             ("Ghi chú", "App do fan tự làm, không phải sản phẩm của Manchester United"),
@@ -151,7 +152,7 @@ APPS = [
             "Nhân vật trong hang ngủ, ăn, tâng bóng theo giờ thật",
             "Thông báo chỉ gọi người đang thức",
         ],
-        "web": None,
+        "web": "https://vaohang-673963989819.asia-northeast1.run.app/",
         "releases": [
             {"version": "0.2.1", "date": "2026-12-31", "url": "apk/VaoHang-0.2.1.apk", "size": "12,2 MB",
              "notes": ["Đổi sang khóa ký riêng, an toàn hơn khi cập nhật", "File tải nhẹ hơn",
