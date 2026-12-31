@@ -138,7 +138,7 @@ APPS = [
         "short": "App cho hội fan Manchester United: MU thua thì cả hội vào hang nâng cốc an ủi nhau, MU thắng thì cùng ra khỏi hang.",
         "status": ["apk", "pilot"],
         "facts": [
-            ("Phiên bản", "0.2.0 (versionCode 2)"),
+            ("Phiên bản", "0.2.1 (versionCode 3)"),
             ("Nền tảng", "Android 8.0 trở lên"),
             ("Mạng", "Cần mạng để theo dõi trận và nhận thông báo"),
             ("Mã nguồn", "repo <code>mu-agent</code>"),
@@ -153,11 +153,13 @@ APPS = [
         ],
         "web": None,
         "releases": [
-            {"version": "0.2.0", "date": "2026-12-31", "url": "apk/VaoHang-0.2.0.apk", "size": "14,9 MB",
+            {"version": "0.2.1", "date": "2026-12-31", "url": "apk/VaoHang-0.2.1.apk", "size": "12,2 MB",
+             "notes": ["Đổi sang khóa ký riêng, an toàn hơn khi cập nhật", "File tải nhẹ hơn",
+                       "Cài đè lên bản cũ, không cần gỡ app"]},
+            {"version": "0.2.0", "date": "2026-12-31", "url": None,
              "notes": ["Nhân vật thức và ngủ theo giờ thật, không còn lúc nào cũng ngủ",
                        "Thêm hoạt động: vươn vai, ăn, tâng bóng, xem phiến đá",
-                       "Hang có thêm cảnh ban ngày",
-                       "Cài đè lên bản cũ, không cần gỡ app"]},
+                       "Hang có thêm cảnh ban ngày"]},
         ],
     },
     {
